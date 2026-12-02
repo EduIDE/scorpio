@@ -8,16 +8,24 @@ Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how 
 
 ## [3.5.0] - 2026-12-02
 
-### Fixes
+Scorpio 3.5.0 works together with **Git accounts** of EduIDE 3.1.0: it explains why a clone was refused, lets the student retry, and finds the exercise again after a session restart.
 
-- With Git accounts the session repository is found again after a restart: the check for an existing clone read `origin` through `git remote -v`, which applies the `url.<base>.insteadOf` rewrite of the local Git agent, so it never matched `GIT_URI` and the exercise was reported as "not cloned because the workspace contains files" ([#239](https://github.com/EduIDE/scorpio/pull/239))
+### For users
 
-### Changes
+#### Students
 
-- When Git refuses a clone with `remote error: <line>` (the Git accounts proxy: connect an account, no access, approve the repository, no Git LFS), the notification shows that line as it is. A link in it gets an "Open" button. This also applies to "Clone Repository", which does not ask for a token then ([#239](https://github.com/EduIDE/scorpio/pull/239))
-- The notification after a remote error in the automatic clone has a "Retry" button, so the student can retry after connecting an account or approving the repository without restarting the session ([#239](https://github.com/EduIDE/scorpio/pull/239))
-- Docs and comments follow the [EduIDE glossary](https://eduide.github.io/Docs/glossary): launch data from the control plane agent instead of "the operator injects", idle instances instead of warm-pool instances, "Gradle warmup" instead of "pre-warming" (env var and option names are unchanged)
-- Dependency security updates: minimatch 11.0.10, glob 14 override for `@vscode/vsce`, minimatch override for the pinned `ovsx` tool; the Dependency Review workflow gets explicit `contents: read` permissions
+- **Clear messages.** When Git refuses a clone, the notification shows the reason in plain words: connect a Git account, no access to the repository, or approve the repository. A link in the message gets an "Open" button. This also applies to "Clone Repository", which then does not ask for a token ([#239](https://github.com/EduIDE/scorpio/pull/239))
+- **Retry without a restart.** The notification has a "Retry" button, so you can connect your account or approve the repository and then try again in the same session ([#239](https://github.com/EduIDE/scorpio/pull/239))
+- **The exercise is found again after a restart.** With Git accounts, Scorpio reported "not cloned because the workspace contains files" although the exercise was there ([#239](https://github.com/EduIDE/scorpio/pull/239))
+
+### Security
+
+- Build tooling: `minimatch` 11.0.10 and `glob` 14 for the packaging tools ([#244](https://github.com/EduIDE/scorpio/pull/244))
+- The Dependency Review workflow runs with read-only permissions ([#244](https://github.com/EduIDE/scorpio/pull/244))
+
+### Other
+
+- Docs and comments follow the [EduIDE glossary](https://eduide.github.io/Docs/glossary). Option and variable names are unchanged
 
 ## [3.4.1] - 2026-11-23
 

@@ -94,33 +94,67 @@ not for the people who wrote the code:
 
 ## [X.Y.Z] - YYYY-MM-DD
 
-### Breaking changes
+One or two sentences: what this release is about, in words a lecturer understands.
 
-- What changed, what a user has to do about it ([#123](https://github.com/EduIDE/scorpio/pull/123))
+### For users
 
-### Features
+#### Students
 
-- What a user can now do, in one sentence ([#124](https://github.com/EduIDE/scorpio/pull/124))
+- What a student can do now, or what no longer goes wrong, as the student sees it ([#123](https://github.com/EduIDE/scorpio/pull/123))
 
-### Fixes
+#### Instructors
 
-- What was wrong, as the user saw it, and that it no longer happens ([#125](https://github.com/EduIDE/scorpio/pull/125))
+- What changes for course setup, start links or exercises ([#124](https://github.com/EduIDE/scorpio/pull/124))
+
+#### Administrators
+
+- What changes for the person who installs and runs EduIDE, with option names and defaults ([#125](https://github.com/EduIDE/scorpio/pull/125))
+
+Upgrade notes:
+
+- What an administrator has to do beyond installing the new version
+
+### Security
+
+- Fixed vulnerabilities (name the package and the new version) and changes that protect users or data ([#126](https://github.com/EduIDE/scorpio/pull/126))
 
 ### Dependencies
 
-- EduIDE-control-plane 0.2.2 -> 0.2.3: usage recording rules ([release](https://github.com/EduIDE/EduIDE-control-plane/releases/tag/v0.2.3))
+- EduIDE-control-plane 0.2.2 -> 0.2.3 ([release notes](https://github.com/EduIDE/EduIDE-control-plane/releases/tag/v0.2.3))
+
+### Development
+
+- What only matters to people who work on this repository: APIs, CI, tests, tooling
+
+### Other
+
+- Everything else, for example docs
 ```
+
+The groups and their order are the same in every EduIDE repository
+(EduIDE, EduIDE-Helm, EduIDE-control-plane, scorpio), so a reader finds
+their part in the same place in every release.
 
 Rules:
 
+- Sort every entry by who reads it, not by the kind of change: a fix that a
+  student notices goes under Students, a new option under Administrators.
+  An entry appears once. Breaking changes go first in their group, marked
+  **Breaking:**, with what the reader has to do.
+- Write the user groups in plain words: what someone can do now, or what is
+  different. Option names, object kinds and code belong under Administrators
+  and Development only. Start an entry that deserves it with a short bold
+  lead ("**Git without a token.**").
 - Every entry links its pull request. Find it with `gh pr list --search <sha>`
   when the Unreleased entry has none.
 - Leave out empty groups. Merge entries that describe one change. Leave out
   pure CI, test and refactoring changes unless a user can notice them.
-- Keep existing per-entry conventions of this file (for example `[eduide]`
-  prefixes in EduIDE-Helm, `**Security:**` markers).
-- Add `### Upgrade notes` when an operator has to do something beyond
-  installing the new version.
+- Security lists fixed vulnerabilities and changes that protect users or
+  data. A dependency bump that only fixes a vulnerability goes there, every
+  other bump under Dependencies, naming old and new version and linking the
+  release notes of the dependency.
+- Add "Upgrade notes:" under Administrators when an administrator has to do
+  something beyond installing the new version.
 - If an earlier `-rc.N` of this version got a section of its own, copy its
   entries into the stable section: the stable notes cover everything since the
   last stable release.
