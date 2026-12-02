@@ -2,7 +2,7 @@
   "name": "artemis-scorpio",
   "displayName": "Scorpio - EduIDE workspace bootstrap",
   "version": "0.0.0",
-  "description": "Prepares an EduIDE workspace at session start: clones GIT_URI or copies a TEMPLATE into the empty workspace, sets the git identity and pre-warms Gradle.",
+  "description": "Prepares an EduIDE workspace at session start: clones GIT_URI or copies a TEMPLATE into the empty workspace, sets the git identity and warms up Gradle.",
   "license": "MIT",
   "private": true,
   "categories": [
@@ -44,7 +44,7 @@
     "@typescript-eslint/parser": "^8.9.0",
     "@vscode/vsce": "^3.1.1",
     "eslint": "^9.39.3",
-    "oxfmt": "^0.78.0",
+    "oxfmt": "^0.80.0",
     "ts-loader": "^9.5.1",
     "typescript": "^5.5.4",
     "webpack": "^5.93.0",
@@ -101,6 +101,7 @@
     "vscode": "^1.95.0"
   },
   "overrides": {
-    "minimatch@^10.0.0": "^11.0.1"
+    "minimatch@^10.0.0": "^11.0.1",
+    "glob@^13.0.6": "^14.0.6"
   }
 }
