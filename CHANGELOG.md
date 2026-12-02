@@ -6,6 +6,8 @@ Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how 
 
 ## [Unreleased]
 
+## [3.5.0] - 2026-12-02
+
 ### Fixes
 
 - With Git accounts the session repository is found again after a restart: the check for an existing clone read `origin` through `git remote -v`, which applies the `url.<base>.insteadOf` rewrite of the local Git agent, so it never matched `GIT_URI` and the exercise was reported as "not cloned because the workspace contains files" ([#239](https://github.com/EduIDE/scorpio/pull/239))
