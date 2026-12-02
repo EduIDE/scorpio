@@ -6,8 +6,14 @@ Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how 
 
 ## [Unreleased]
 
+### Fixes
+
+- With Git accounts the session repository is found again after a restart: the check for an existing clone read `origin` through `git remote -v`, which applies the `url.<base>.insteadOf` rewrite of the local Git agent, so it never matched `GIT_URI` and the exercise was reported as "not cloned because the workspace contains files" ([#239](https://github.com/EduIDE/scorpio/pull/239))
+
 ### Changes
 
+- When Git refuses a clone with `remote error: <line>` (the Git accounts proxy: connect an account, no access, approve the repository, no Git LFS), the notification shows that line as it is. A link in it gets an "Open" button. This also applies to "Clone Repository", which does not ask for a token then ([#239](https://github.com/EduIDE/scorpio/pull/239))
+- The notification after a remote error in the automatic clone has a "Retry" button, so the student can retry after connecting an account or approving the repository without restarting the session ([#239](https://github.com/EduIDE/scorpio/pull/239))
 - Docs and comments follow the [EduIDE glossary](https://eduide.github.io/Docs/glossary): launch data from the control plane agent instead of "the operator injects", idle instances instead of warm-pool instances, "Gradle warmup" instead of "pre-warming" (env var and option names are unchanged)
 - Dependency security updates: minimatch 11.0.10, glob 14 override for `@vscode/vsce`, minimatch override for the pinned `ovsx` tool; the Dependency Review workflow gets explicit `contents: read` permissions
 
