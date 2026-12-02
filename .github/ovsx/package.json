@@ -4,5 +4,8 @@
   "description": "Pins the ovsx CLI that release.yml uses to publish to Open VSX",
   "devDependencies": {
     "ovsx": "1.4.0"
+  },
+  "overrides": {
+    "minimatch@^10.2.6": "^11.0.10"
   }
 }
