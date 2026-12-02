@@ -9,6 +9,7 @@ Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how 
 ### Changes
 
 - Docs and comments follow the [EduIDE glossary](https://eduide.github.io/Docs/glossary): launch data from the control plane agent instead of "the operator injects", idle instances instead of warm-pool instances, "Gradle warmup" instead of "pre-warming" (env var and option names are unchanged)
+- Dependency security updates: minimatch 11.0.10, glob 14 override for `@vscode/vsce`, minimatch override for the pinned `ovsx` tool; the Dependency Review workflow gets explicit `contents: read` permissions
 
 ## [3.4.1] - 2026-11-23
 
